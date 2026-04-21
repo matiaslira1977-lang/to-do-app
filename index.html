@@ -26,15 +26,26 @@
       --done-pill: #f0fdf4;
       --done-dot: #22c55e;
       --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-      --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
       --shadow-drag: 0 16px 40px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.08);
       --radius: 12px;
       --radius-sm: 8px;
       --radius-pill: 20px;
+
+      /* Priority palette: 1=grey, 2-3=green, 4-5=yellow, 6-7=orange, 8-10=red */
+      --p1:  #6b7280; --p1-bg:  #f3f4f6;
+      --p2:  #4b7c5a; --p2-bg:  #f0fdf4;
+      --p3:  #2e7d4f; --p3-bg:  #dcfce7;
+      --p4:  #7c6f1a; --p4-bg:  #fefce8;
+      --p5:  #92610a; --p5-bg:  #fefce8;
+      --p6:  #b45309; --p6-bg:  #fff7ed;
+      --p7:  #c2410c; --p7-bg:  #fff1e6;
+      --p8:  #dc2626; --p8-bg:  #fef2f2;
+      --p9:  #b91c1c; --p9-bg:  #fee2e2;
+      --p10: #991b1b; --p10-bg: #fecaca;
     }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
       background: var(--bg);
       font-family: 'DM Sans', sans-serif;
       color: var(--text-primary);
@@ -73,16 +84,19 @@
       letter-spacing: 0.01em;
     }
 
+    /* ── ADD FORM ── */
     .add-form {
       display: flex;
       gap: 10px;
       align-items: center;
       flex: 1;
-      max-width: 440px;
+      max-width: 600px;
+      flex-wrap: wrap;
     }
 
-    .add-form input {
+    .add-form input[type="text"] {
       flex: 1;
+      min-width: 160px;
       height: 42px;
       padding: 0 16px;
       border: 1.5px solid var(--border);
@@ -95,11 +109,65 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .add-form input::placeholder { color: var(--text-muted); }
-
-    .add-form input:focus {
+    .add-form input[type="text"]::placeholder { color: var(--text-muted); }
+    .add-form input[type="text"]:focus {
       border-color: var(--text-primary);
       box-shadow: 0 0 0 3px rgba(26,25,22,0.06);
+    }
+
+    .priority-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0 14px;
+      height: 42px;
+      transition: border-color 0.2s;
+    }
+
+    .priority-wrap:focus-within { border-color: var(--text-primary); }
+
+    .priority-wrap label {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .priority-wrap input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 90px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .priority-wrap input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      cursor: pointer;
+      border: 2px solid var(--surface);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transition: transform 0.1s;
+    }
+
+    .priority-wrap input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+    #priorityDisplay {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 16px;
+      text-align: center;
     }
 
     .btn-add {
@@ -121,13 +189,47 @@
     .btn-add:hover { background: #333; }
     .btn-add:active { transform: scale(0.97); }
 
+    /* ── LEGEND ── */
+    .priority-legend {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .legend-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-right: 6px;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: default;
+    }
+
     /* ── STATS ── */
     .stats-bar {
       max-width: 1200px;
-      margin: 28px auto 0;
+      margin: 14px auto 0;
       padding: 0 40px;
       display: flex;
       gap: 24px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .stat {
@@ -138,21 +240,13 @@
       color: var(--text-secondary);
     }
 
-    .stat-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .stat strong {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
+    .stat-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .stat strong { font-weight: 600; color: var(--text-primary); }
 
     /* ── BOARD ── */
     .board {
       max-width: 1200px;
-      margin: 28px auto 60px;
+      margin: 24px auto 60px;
       padding: 0 40px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -167,13 +261,10 @@
       border-radius: var(--radius);
       padding: 20px;
       min-height: 300px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s;
     }
 
-    .column.drag-over {
-      border-color: var(--border-hover);
-      background: #fafaf8;
-    }
+    .column.drag-over { border-color: var(--border-hover); background: #fafaf8; }
 
     .column-header {
       display: flex;
@@ -184,51 +275,21 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .col-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .col-title-group { display: flex; align-items: center; gap: 10px; }
 
-    .col-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .col-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .col-title { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .col-count { font-size: 12px; font-weight: 500; background: var(--bg); color: var(--text-muted); padding: 2px 9px; border-radius: var(--radius-pill); border: 1px solid var(--border); }
 
-    .col-title {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .col-count {
-      font-size: 12px;
-      font-weight: 500;
-      background: var(--bg);
-      color: var(--text-muted);
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-    }
-
-    /* Column accent colours */
-    .column[data-status="todo"] .col-dot    { background: var(--todo-dot); }
-    .column[data-status="todo"] .col-title  { color: var(--todo-accent); }
+    .column[data-status="todo"] .col-dot     { background: var(--todo-dot); }
+    .column[data-status="todo"] .col-title   { color: var(--todo-accent); }
     .column[data-status="progress"] .col-dot   { background: var(--progress-dot); }
     .column[data-status="progress"] .col-title { color: var(--progress-accent); }
-    .column[data-status="done"] .col-dot    { background: var(--done-dot); }
-    .column[data-status="done"] .col-title  { color: var(--done-accent); }
+    .column[data-status="done"] .col-dot     { background: var(--done-dot); }
+    .column[data-status="done"] .col-title   { color: var(--done-accent); }
 
     /* ── CARD ── */
-    .card-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 40px;
-    }
+    .card-list { display: flex; flex-direction: column; gap: 10px; min-height: 40px; }
 
     .card {
       background: var(--surface);
@@ -237,37 +298,40 @@
       padding: 14px 14px 12px;
       cursor: grab;
       user-select: none;
-      transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s, opacity 0.2s;
+      transition: box-shadow 0.2s, border-color 0.2s, opacity 0.2s;
       position: relative;
     }
 
-    .card:hover {
-      border-color: var(--border-hover);
-      box-shadow: var(--shadow-sm);
+    /* Urgent accent bar (P8-10, not done) */
+    .card[data-priority="8"]:not([data-status="done"]),
+    .card[data-priority="9"]:not([data-status="done"]),
+    .card[data-priority="10"]:not([data-status="done"]) {
+      border-left: 3px solid #dc2626;
     }
+
+    .card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-sm); }
+    .card[data-priority="8"]:not([data-status="done"]):hover,
+    .card[data-priority="9"]:not([data-status="done"]):hover,
+    .card[data-priority="10"]:not([data-status="done"]):hover { border-left-color: #dc2626; }
 
     .card:active { cursor: grabbing; }
+    .card.dragging { opacity: 0.35; box-shadow: none; }
 
-    .card.dragging {
-      opacity: 0.4;
-      box-shadow: none;
-    }
-
-    .card.drag-ghost {
-      box-shadow: var(--shadow-drag);
-      transform: rotate(1.5deg) scale(1.02);
-      border-color: var(--border-hover);
-      opacity: 1 !important;
-      cursor: grabbing;
+    /* ── CARD TOP ROW ── */
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .card-text {
       font-size: 14px;
       line-height: 1.5;
       color: var(--text-primary);
-      font-weight: 400;
       word-break: break-word;
-      margin-bottom: 12px;
+      flex: 1;
     }
 
     .card[data-status="done"] .card-text {
@@ -275,6 +339,100 @@
       color: var(--text-muted);
     }
 
+    /* ── PRIORITY BADGE ── */
+    .pbadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      transition: opacity 0.2s;
+    }
+
+    .card[data-status="done"] .pbadge { opacity: 0.3; }
+
+    .pb-1  { color: var(--p1);  background: var(--p1-bg);  }
+    .pb-2  { color: var(--p2);  background: var(--p2-bg);  }
+    .pb-3  { color: var(--p3);  background: var(--p3-bg);  }
+    .pb-4  { color: var(--p4);  background: var(--p4-bg);  }
+    .pb-5  { color: var(--p5);  background: var(--p5-bg);  }
+    .pb-6  { color: var(--p6);  background: var(--p6-bg);  }
+    .pb-7  { color: var(--p7);  background: var(--p7-bg);  }
+    .pb-8  { color: var(--p8);  background: var(--p8-bg);  }
+    .pb-9  { color: var(--p9);  background: var(--p9-bg);  }
+    .pb-10 { color: var(--p10); background: var(--p10-bg); }
+
+    /* ── INLINE PRIORITY EDITOR ── */
+    .p-editor {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 7px;
+    }
+
+    .p-editor.open { display: flex; }
+
+    .p-editor span.pe-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .p-editor input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .p-editor input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      cursor: pointer;
+      border: 2px solid var(--surface);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .p-editor .pe-val {
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    .btn-ok {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1.5px solid var(--text-primary);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-ok:hover { background: var(--text-primary); color: #fff; }
+
+    /* ── CARD FOOTER ── */
     .card-footer {
       display: flex;
       align-items: center;
@@ -289,20 +447,9 @@
       letter-spacing: 0.02em;
     }
 
-    .card[data-status="todo"] .card-pill {
-      background: var(--todo-pill);
-      color: var(--todo-accent);
-    }
-
-    .card[data-status="progress"] .card-pill {
-      background: var(--progress-pill);
-      color: var(--progress-accent);
-    }
-
-    .card[data-status="done"] .card-pill {
-      background: var(--done-pill);
-      color: var(--done-accent);
-    }
+    .card[data-status="todo"] .card-pill     { background: var(--todo-pill);     color: var(--todo-accent); }
+    .card[data-status="progress"] .card-pill { background: var(--progress-pill); color: var(--progress-accent); }
+    .card[data-status="done"] .card-pill     { background: var(--done-pill);     color: var(--done-accent); }
 
     .card-actions {
       display: flex;
@@ -328,15 +475,10 @@
       color: var(--text-secondary);
     }
 
-    .btn-icon:hover { background: var(--bg); border-color: var(--border-hover); }
+    .btn-icon:hover  { background: var(--bg); border-color: var(--border-hover); }
+    .btn-delete:hover { background: #fef2f2; border-color: #fca5a5; color: #dc2626; }
 
-    .btn-delete:hover {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: #dc2626;
-    }
-
-    /* ── EMPTY STATE ── */
+    /* ── EMPTY ── */
     .empty-state {
       padding: 28px 0;
       text-align: center;
@@ -345,16 +487,14 @@
       font-style: italic;
       font-family: 'DM Serif Display', serif;
       pointer-events: none;
-      select: none;
     }
 
-    /* ── DRAG PLACEHOLDER ── */
+    /* ── PLACEHOLDER ── */
     .drop-placeholder {
       height: 58px;
       border: 2px dashed var(--border-hover);
       border-radius: var(--radius-sm);
       background: var(--bg);
-      transition: height 0.15s;
     }
 
     /* ── TOAST ── */
@@ -366,7 +506,6 @@
       background: var(--text-primary);
       color: #fff;
       font-size: 13px;
-      font-weight: 400;
       padding: 10px 20px;
       border-radius: var(--radius-pill);
       pointer-events: none;
@@ -376,16 +515,13 @@
       z-index: 9999;
     }
 
-    #toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
-      header { padding: 32px 20px 0; }
-      .stats-bar { padding: 0 20px; }
-      .board { padding: 0 20px; grid-template-columns: 1fr; }
+      header, .priority-legend, .stats-bar { padding: 0 20px; }
+      header { padding-top: 32px; }
+      .board { padding: 0 20px; grid-template-columns: 1fr; margin-top: 20px; }
       .header-inner { flex-direction: column; align-items: flex-start; }
       .add-form { max-width: 100%; width: 100%; }
     }
@@ -397,24 +533,27 @@
   <div class="header-inner">
     <div class="brand">
       <h1>Mis Tareas</h1>
-      <p>Arrastra las tarjetas para cambiar su estado</p>
+      <p>Ordenadas por prioridad · arrastra para cambiar estado</p>
     </div>
-    <form class="add-form" id="addForm" onsubmit="return false;">
+    <div class="add-form">
       <input type="text" id="taskInput" placeholder="Nueva tarea…" maxlength="200" autocomplete="off"/>
+      <div class="priority-wrap" title="Elige la prioridad (1 = mínima, 10 = urgente)">
+        <label for="newPriority">PRIORIDAD</label>
+        <input type="range" id="newPriority" min="1" max="10" value="5" step="1"/>
+        <span id="priorityDisplay">5</span>
+      </div>
       <button class="btn-add" onclick="addTask()">+ Agregar</button>
-    </form>
+    </div>
   </div>
 </header>
 
+<div class="priority-legend" id="priorityLegend"></div>
 <div class="stats-bar" id="statsBar"></div>
 
-<div class="board" id="board">
+<div class="board">
   <div class="column" data-status="todo">
     <div class="column-header">
-      <div class="col-title-group">
-        <div class="col-dot"></div>
-        <span class="col-title">Por hacer</span>
-      </div>
+      <div class="col-title-group"><div class="col-dot"></div><span class="col-title">Por hacer</span></div>
       <span class="col-count" id="count-todo">0</span>
     </div>
     <div class="card-list" id="list-todo"></div>
@@ -422,10 +561,7 @@
 
   <div class="column" data-status="progress">
     <div class="column-header">
-      <div class="col-title-group">
-        <div class="col-dot"></div>
-        <span class="col-title">En progreso</span>
-      </div>
+      <div class="col-title-group"><div class="col-dot"></div><span class="col-title">En progreso</span></div>
       <span class="col-count" id="count-progress">0</span>
     </div>
     <div class="card-list" id="list-progress"></div>
@@ -433,10 +569,7 @@
 
   <div class="column" data-status="done">
     <div class="column-header">
-      <div class="col-title-group">
-        <div class="col-dot"></div>
-        <span class="col-title">Hecho</span>
-      </div>
+      <div class="col-title-group"><div class="col-dot"></div><span class="col-title">Hecho</span></div>
       <span class="col-count" id="count-done">0</span>
     </div>
     <div class="card-list" id="list-done"></div>
@@ -446,238 +579,250 @@
 <div id="toast"></div>
 
 <script>
+  // ── PRIORITY META ─────────────────────────────────────────────────────
+  const P_ICON  = ['','↓','↓','↓','→','→','↑','↑','⬆','⬆','⬆'];
+  const P_LABEL = ['','Mínima','Baja','Baja','Media','Media','Media','Alta','Alta','Urgente','Urgente'];
+
+  function badgeHTML(p) {
+    return `<span class="pbadge pb-${p}" title="Prioridad ${p}/10 — ${P_LABEL[p]}">${P_ICON[p]} P${p}</span>`;
+  }
+
+  function renderLegend() {
+    const el = document.getElementById('priorityLegend');
+    let h = '<span class="legend-label">Prioridad:</span>';
+    for (let i = 1; i <= 10; i++) {
+      h += `<div class="legend-chip pb-${i}" title="Nivel ${i} — ${P_LABEL[i]}">${i}</div>`;
+    }
+    el.innerHTML = h;
+  }
+
   // ── DATA ──────────────────────────────────────────────────────────────
   const STORAGE_KEY = 'mis-tareas-v1';
 
-  function loadTasks() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-    catch { return []; }
+  function load()       { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
+  function save(tasks)  { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+
+  let tasks = load();
+  // Backwards-compat: give priority 5 to old tasks that lacked it
+  tasks.forEach(t => { if (t.priority == null) t.priority = 5; });
+
+  // ── CONSTANTS ─────────────────────────────────────────────────────────
+  const STATUS_LABELS = { todo: 'Por hacer', progress: 'En progreso', done: 'Hecho' };
+  const NEXT = { todo: 'progress', progress: 'done' };
+  const PREV = { done: 'progress', progress: 'todo' };
+
+  // ── SORTED LIST ───────────────────────────────────────────────────────
+  function sorted(status) {
+    const f = tasks.filter(t => t.status === status);
+    // Active columns: highest priority first. Done column: chronological.
+    return status === 'done'
+      ? f.sort((a, b) => a.createdAt - b.createdAt)
+      : f.sort((a, b) => b.priority - a.priority);
   }
 
-  function saveTasks(tasks) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-  }
-
-  let tasks = loadTasks();
-
-  // ── LABELS ──────────────────────────────────────────────────────────
-  const STATUS_LABELS = {
-    todo: 'Por hacer',
-    progress: 'En progreso',
-    done: 'Hecho'
-  };
-
-  const NEXT_STATUS = { todo: 'progress', progress: 'done' };
-  const PREV_STATUS = { done: 'progress', progress: 'todo' };
-
-  // ── RENDER ──────────────────────────────────────────────────────────
+  // ── RENDER ────────────────────────────────────────────────────────────
   function render() {
-    const statuses = ['todo', 'progress', 'done'];
-
-    statuses.forEach(status => {
-      const list = document.getElementById('list-' + status);
-      const statusTasks = tasks.filter(t => t.status === status);
-
-      document.getElementById('count-' + status).textContent = statusTasks.length;
-
+    ['todo','progress','done'].forEach(s => {
+      const list = document.getElementById('list-' + s);
+      const rows  = sorted(s);
+      document.getElementById('count-' + s).textContent = rows.length;
       list.innerHTML = '';
-
-      if (statusTasks.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'empty-state';
-        empty.textContent = status === 'todo' ? 'Sin tareas pendientes' :
-                            status === 'progress' ? 'Nada en curso' : 'Nada completado aún';
-        list.appendChild(empty);
+      if (!rows.length) {
+        const e = document.createElement('div');
+        e.className = 'empty-state';
+        e.textContent = s === 'todo' ? 'Sin tareas pendientes' : s === 'progress' ? 'Nada en curso' : 'Nada completado aún';
+        list.appendChild(e);
         return;
       }
-
-      statusTasks.forEach(task => {
-        list.appendChild(createCard(task));
-      });
+      rows.forEach(t => list.appendChild(makeCard(t)));
     });
-
     renderStats();
-    setupDropZones();
+    setupDrop();
   }
 
-  function createCard(task) {
+  function makeCard(task) {
     const card = document.createElement('div');
     card.className = 'card';
-    card.dataset.id = task.id;
-    card.dataset.status = task.status;
+    card.dataset.id       = task.id;
+    card.dataset.status   = task.status;
+    card.dataset.priority = task.priority;
     card.draggable = true;
 
-    const hasPrev = !!PREV_STATUS[task.status];
-    const hasNext = !!NEXT_STATUS[task.status];
+    const hasPrev = !!PREV[task.status];
+    const hasNext = !!NEXT[task.status];
 
     card.innerHTML = `
-      <div class="card-text">${escapeHTML(task.text)}</div>
+      <div class="card-top">
+        <div class="card-text">${esc(task.text)}</div>
+        ${badgeHTML(task.priority)}
+      </div>
+
+      <div class="p-editor" id="pe-${task.id}">
+        <span class="pe-label">PRIORIDAD</span>
+        <input type="range" min="1" max="10" value="${task.priority}" step="1"
+               id="ps-${task.id}"
+               oninput="document.getElementById('pv-${task.id}').textContent=this.value"/>
+        <span class="pe-val" id="pv-${task.id}">${task.priority}</span>
+        <button class="btn-ok" onclick="savePriority('${task.id}')">OK</button>
+      </div>
+
       <div class="card-footer">
         <span class="card-pill">${STATUS_LABELS[task.status]}</span>
         <div class="card-actions">
-          ${hasPrev ? `<button class="btn-icon btn-prev" title="Mover atrás" onclick="moveTask('${task.id}', '${PREV_STATUS[task.status]}')">←</button>` : ''}
-          ${hasNext ? `<button class="btn-icon btn-next" title="Mover adelante" onclick="moveTask('${task.id}', '${NEXT_STATUS[task.status]}')">→</button>` : ''}
+          <button class="btn-icon" title="Cambiar prioridad" onclick="toggleEditor('${task.id}')">⚑</button>
+          ${hasPrev ? `<button class="btn-icon" title="Mover atrás"    onclick="moveTask('${task.id}','${PREV[task.status]}')">←</button>` : ''}
+          ${hasNext ? `<button class="btn-icon" title="Mover adelante" onclick="moveTask('${task.id}','${NEXT[task.status]}')">→</button>` : ''}
           <button class="btn-icon btn-delete" title="Eliminar" onclick="deleteTask('${task.id}')">✕</button>
         </div>
       </div>
     `;
 
-    // Drag events
     card.addEventListener('dragstart', onDragStart);
-    card.addEventListener('dragend', onDragEnd);
-
+    card.addEventListener('dragend',   onDragEnd);
     return card;
   }
 
   function renderStats() {
-    const total = tasks.length;
-    const done = tasks.filter(t => t.status === 'done').length;
-    const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+    const total  = tasks.length;
+    const done   = tasks.filter(t => t.status === 'done').length;
+    const pct    = total === 0 ? 0 : Math.round((done / total) * 100);
+    const active = tasks.filter(t => t.status !== 'done');
+    const topP   = active.length ? Math.max(...active.map(t => t.priority)) : null;
 
     document.getElementById('statsBar').innerHTML = `
-      <div class="stat">
-        <div class="stat-dot" style="background:#9ca3af"></div>
-        <span><strong>${tasks.filter(t=>t.status==='todo').length}</strong> por hacer</span>
-      </div>
-      <div class="stat">
-        <div class="stat-dot" style="background:#3b82f6"></div>
-        <span><strong>${tasks.filter(t=>t.status==='progress').length}</strong> en progreso</span>
-      </div>
-      <div class="stat">
-        <div class="stat-dot" style="background:#22c55e"></div>
-        <span><strong>${done}</strong> completadas</span>
-      </div>
-      ${total > 0 ? `<div class="stat" style="margin-left:auto">
-        <span style="color:var(--text-muted)">${pct}% completado</span>
-      </div>` : ''}
+      <div class="stat"><div class="stat-dot" style="background:#9ca3af"></div>
+        <span><strong>${tasks.filter(t=>t.status==='todo').length}</strong> por hacer</span></div>
+      <div class="stat"><div class="stat-dot" style="background:#3b82f6"></div>
+        <span><strong>${tasks.filter(t=>t.status==='progress').length}</strong> en progreso</span></div>
+      <div class="stat"><div class="stat-dot" style="background:#22c55e"></div>
+        <span><strong>${done}</strong> completadas</span></div>
+      ${topP ? `<div class="stat"><span style="color:var(--text-muted);margin-right:4px">Más urgente:</span>${badgeHTML(topP)}</div>` : ''}
+      ${total > 0 ? `<div class="stat" style="margin-left:auto"><span style="color:var(--text-muted)">${pct}% completado</span></div>` : ''}
     `;
   }
 
-  // ── ACTIONS ──────────────────────────────────────────────────────────
+  // ── ACTIONS ───────────────────────────────────────────────────────────
   function addTask() {
-    const input = document.getElementById('taskInput');
-    const text = input.value.trim();
-    if (!text) { input.focus(); return; }
-
-    tasks.push({ id: uid(), text, status: 'todo', createdAt: Date.now() });
-    saveTasks(tasks);
+    const inp = document.getElementById('taskInput');
+    const text = inp.value.trim();
+    if (!text) { inp.focus(); return; }
+    const priority = parseInt(document.getElementById('newPriority').value, 10);
+    tasks.push({ id: uid(), text, status: 'todo', priority, createdAt: Date.now() });
+    save(tasks);
     render();
-    input.value = '';
-    input.focus();
-    toast('Tarea agregada ✓');
+    inp.value = '';
+    inp.focus();
+    toast(`Tarea agregada · prioridad ${priority} ✓`);
   }
 
   function moveTask(id, newStatus) {
-    const task = tasks.find(t => t.id === id);
-    if (!task) return;
-    task.status = newStatus;
-    saveTasks(tasks);
+    const t = tasks.find(t => t.id === id);
+    if (!t) return;
+    t.status = newStatus;
+    save(tasks);
     render();
     toast(`Movida a "${STATUS_LABELS[newStatus]}"`);
   }
 
   function deleteTask(id) {
     tasks = tasks.filter(t => t.id !== id);
-    saveTasks(tasks);
+    save(tasks);
     render();
     toast('Tarea eliminada');
   }
 
+  function toggleEditor(id) {
+    document.getElementById('pe-' + id)?.classList.toggle('open');
+  }
+
+  function savePriority(id) {
+    const t = tasks.find(t => t.id === id);
+    const s = document.getElementById('ps-' + id);
+    if (!t || !s) return;
+    t.priority = parseInt(s.value, 10);
+    save(tasks);
+    render();
+    toast(`Prioridad actualizada a ${t.priority}`);
+  }
+
+  // Live preview on add-form slider
+  document.getElementById('newPriority').addEventListener('input', function() {
+    document.getElementById('priorityDisplay').textContent = this.value;
+  });
+
+  document.getElementById('taskInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addTask();
+  });
+
   // ── DRAG & DROP ───────────────────────────────────────────────────────
-  let dragId = null;
-  let placeholder = null;
+  let dragId = null, placeholder = null;
 
   function onDragStart(e) {
     dragId = this.dataset.id;
-    setTimeout(() => {
-      this.classList.add('dragging');
-    }, 0);
+    setTimeout(() => this.classList.add('dragging'), 0);
     e.dataTransfer.effectAllowed = 'move';
   }
 
-  function onDragEnd(e) {
+  function onDragEnd() {
     this.classList.remove('dragging');
-    removePlaceholder();
+    removePH();
     document.querySelectorAll('.column').forEach(c => c.classList.remove('drag-over'));
     dragId = null;
   }
 
-  function setupDropZones() {
+  function setupDrop() {
     document.querySelectorAll('.column').forEach(col => {
-      col.addEventListener('dragover', onDragOver);
+      col.addEventListener('dragover',  onDragOver);
       col.addEventListener('dragleave', onDragLeave);
-      col.addEventListener('drop', onDrop);
+      col.addEventListener('drop',      onDrop);
     });
   }
 
   function onDragOver(e) {
     e.preventDefault();
-    e.dataTransfer.dropEffect = 'move';
     this.classList.add('drag-over');
-
     const list = this.querySelector('.card-list');
-    const afterEl = getDragAfterElement(list, e.clientY);
-
-    removePlaceholder();
+    const after = afterElement(list, e.clientY);
+    removePH();
     placeholder = document.createElement('div');
     placeholder.className = 'drop-placeholder';
-
-    if (afterEl == null) {
-      list.appendChild(placeholder);
-    } else {
-      list.insertBefore(placeholder, afterEl);
-    }
+    after == null ? list.appendChild(placeholder) : list.insertBefore(placeholder, after);
   }
 
   function onDragLeave(e) {
-    if (!this.contains(e.relatedTarget)) {
-      this.classList.remove('drag-over');
-      removePlaceholder();
-    }
+    if (!this.contains(e.relatedTarget)) { this.classList.remove('drag-over'); removePH(); }
   }
 
   function onDrop(e) {
     e.preventDefault();
     const newStatus = this.dataset.status;
     this.classList.remove('drag-over');
-    removePlaceholder();
-
+    removePH();
     if (!dragId) return;
-
-    const task = tasks.find(t => t.id === dragId);
-    if (task && task.status !== newStatus) {
-      task.status = newStatus;
-      saveTasks(tasks);
+    const t = tasks.find(t => t.id === dragId);
+    if (t && t.status !== newStatus) {
+      t.status = newStatus;
+      save(tasks);
       render();
       toast(`Movida a "${STATUS_LABELS[newStatus]}"`);
     }
   }
 
-  function getDragAfterElement(container, y) {
-    const draggables = [...container.querySelectorAll('.card:not(.dragging)')];
-    return draggables.reduce((closest, child) => {
+  function afterElement(container, y) {
+    const cards = [...container.querySelectorAll('.card:not(.dragging)')];
+    return cards.reduce((closest, child) => {
       const box = child.getBoundingClientRect();
       const offset = y - box.top - box.height / 2;
-      if (offset < 0 && offset > closest.offset) {
-        return { offset, element: child };
-      }
-      return closest;
+      return (offset < 0 && offset > closest.offset) ? { offset, element: child } : closest;
     }, { offset: Number.NEGATIVE_INFINITY }).element;
   }
 
-  function removePlaceholder() {
-    if (placeholder && placeholder.parentNode) {
-      placeholder.parentNode.removeChild(placeholder);
-    }
+  function removePH() {
+    if (placeholder?.parentNode) placeholder.parentNode.removeChild(placeholder);
     placeholder = null;
   }
 
-  // ── KEYBOARD ─────────────────────────────────────────────────────────
-  document.getElementById('taskInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') addTask();
-  });
-
-  // ── TOAST ────────────────────────────────────────────────────────────
+  // ── TOAST ─────────────────────────────────────────────────────────────
   let toastTimer;
   function toast(msg) {
     const el = document.getElementById('toast');
@@ -688,26 +833,25 @@
   }
 
   // ── UTILS ─────────────────────────────────────────────────────────────
-  function uid() {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  }
+  function uid()    { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function esc(s)   { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-  function escapeHTML(str) {
-    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  }
-
-  // ── INIT ──────────────────────────────────────────────────────────────
-  // Demo tasks if first time
+  // ── DEMO DATA ─────────────────────────────────────────────────────────
   if (tasks.length === 0) {
+    const now = Date.now();
     tasks = [
-      { id: uid(), text: 'Revisar correos pendientes', status: 'todo', createdAt: Date.now() },
-      { id: uid(), text: 'Preparar presentación del lunes', status: 'todo', createdAt: Date.now() },
-      { id: uid(), text: 'Llamar al proveedor', status: 'progress', createdAt: Date.now() },
-      { id: uid(), text: 'Enviar propuesta al cliente', status: 'done', createdAt: Date.now() },
+      { id: uid(), text: 'Renovar contrato del servidor',   status: 'todo',     priority: 10, createdAt: now-6000 },
+      { id: uid(), text: 'Preparar presentación del lunes', status: 'todo',     priority: 8,  createdAt: now-5000 },
+      { id: uid(), text: 'Llamar al proveedor urgente',     status: 'todo',     priority: 6,  createdAt: now-4000 },
+      { id: uid(), text: 'Actualizar documentación',        status: 'todo',     priority: 3,  createdAt: now-3000 },
+      { id: uid(), text: 'Revisar PR del equipo',           status: 'progress', priority: 9,  createdAt: now-2500 },
+      { id: uid(), text: 'Llamar al proveedor',             status: 'progress', priority: 5,  createdAt: now-2000 },
+      { id: uid(), text: 'Enviar propuesta al cliente',     status: 'done',     priority: 7,  createdAt: now-1000 },
     ];
-    saveTasks(tasks);
+    save(tasks);
   }
 
+  renderLegend();
   render();
 </script>
 </body>
